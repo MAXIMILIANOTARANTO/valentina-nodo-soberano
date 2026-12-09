@@ -4,12 +4,11 @@
 
 ## Estado
 
-- Core Lock + Outfit Library + Pose System: estables
-- **Motor principal a dominar:** https://ezmaker.ai
-- Protocolo de uso de EzMaker documentado
-- Manejo de captcha Cloudflare definido (intervención humana mínima)
-- Ciclo: Prompt → EzMaker → Descarga → assets/ → Chat
+- Core Lock + Outfit + Pose: estables
+- Motor principal: EzMaker.ai
+- **assets/** creado para referencias
+- Las 3 imágenes Dark Street están preparadas en el entorno y listas para versionarse
 
-## Próximo paso
+## Siguiente
 
-Ejecutar generación real en EzMaker (resolver captcha cuando aparezca) y versionar el primer resultado en `assets/`.
+Subir las 3 referencias a `assets/references/` y usarlas en Image-to-Image.
