@@ -1,90 +1,87 @@
-# Pipeline de Generación de Imágenes — Nodo Valentina
+# Pipeline de Generación de Imágenes — Nodo Valentina (Funcional)
 
 **Última actualización:** 2026-12-09  
-**Principio:** El prompt nace aquí. La generación ocurre en la web externa. El resultado se versiona en este repositorio y se proyecta de vuelta en el chat.
+**Principio:** Prompt nace aquí → generación externa real → versionado en este repo → proyección en el chat.
 
 ---
 
-## Flujo operativo exacto (cerrar el ciclo)
+## Arquitectura de motores (orden de prioridad)
 
-```
-1. Prompt se define aquí (en este nodo / chat)
-2. Se conecta a la web externa mediante full-web-interaction / browser
-3. Se genera la imagen en el servicio externo
-4. Se descarga la imagen
-5. Se sube (push) a este repositorio en /assets/
-6. Se proyecta de nuevo en el chat
-```
-
-Este ciclo es el único flujo válido de este nodo.
+| Prioridad | Motor                  | Tipo              | Skill propio              | Cuándo usarlo                          |
+|-----------|------------------------|-------------------|---------------------------|----------------------------------------|
+| 1         | **deAPI**              | API real          | `deapi-valentina`         | Motor principal (créditos free $5)     |
+| 2         | Grok Imagine           | Nativo            | —                         | Cuando haya créditos disponibles       |
+| 3         | EzMaker.ai             | Browser free      | `ezmaker-img2img-connector` | Fallback cuando no hay API key / créditos |
 
 ---
 
-## Motores externos disponibles
+## Motor principal: deAPI (skill `deapi-valentina`)
 
-### 1. EzMaker.ai (Img2Img) — Fallback principal free
-- URL: https://ezmaker.ai/image-to-image/
+### Datos técnicos
+- Base: `https://api.deapi.ai`
+- Auth: `Authorization: Bearer <API_KEY>`
+- Text-to-Image: `POST /api/v2/images/generations`
+- Image-to-Image / Edit: `POST /api/v2/images/edits`
+- Status: `GET /api/v2/jobs/{request_id}`
+- Modelos recomendados: `Flux_2_Klein_4B_BF16` o `Flux1schnell`
+
+### Flujo de ejecución
+1. Definir prompt aquí (Core Lock + Outfit + Pose System).
+2. Activar skill `deapi-valentina`.
+3. Llamar endpoint con el prompt + (opcional) imagen de referencia.
+4. Poll del job hasta obtener `result_url`.
+5. Descargar la imagen.
+6. Push a `assets/` de este repositorio con nombre descriptivo.
+7. Proyectar en el chat.
+
+### Prompt template (usar siempre)
+```
+Valentina, Argentine woman 23, 172cm, long dark wavy hair in high ponytail with black scrunchie, intense blue eyes, dense freckles across nose and cheeks, winged eyeliner, full lips, [OUTFIT EXACTO], pronounced hourglass body, strong S-curve line of action, contrapposto, weight on one leg, pronounced hip thrust, arched lower back, three-quarter view, photorealistic, soft studio lighting, highly detailed skin and fabric texture, masterpiece
+```
+
+---
+
+## Fallback: EzMaker (browser)
+
+Usar solo cuando no haya API key de deAPI o se agoten créditos.
+
 - Skill: `ezmaker-img2img-connector`
-- Método: browser automation (full-web-interaction)
-- Ventaja: gratuito, no requiere login permanente, image-to-image
-- Limitación: sin historial, hay que descargar de inmediato
-
-### 2. Otros posibles (a formalizar)
-- deAPI u otras APIs con créditos
-- Canva Magic Studio (vía skill valentina-canva-webapp)
-- Cualquier otro servicio web accesible por browser
+- URL: https://ezmaker.ai/image-to-image/
+- Método: full-web-interaction
+- Descargar de inmediato (no hay historial)
 
 ---
 
-## Protocolo detallado de ejecución
+## Ciclo cerrado obligatorio
 
-### Paso 1 — Definir el prompt (aquí)
-Usar siempre el Prompt Base del nodo + Pose System + Outfit exacto.
-
-Ejemplo actual prioritario:
 ```
-Valentina, Argentine woman 23, 172cm, long dark wavy hair in high ponytail with black scrunchie, intense blue eyes, dense freckles across nose and cheeks, winged eyeliner, full lips, black ribbed lace-up crop top, black ruched shorts, chunky black combat boots, pronounced hourglass body, strong S-curve line of action, contrapposto, weight on one leg, pronounced hip thrust, arched lower back, three-quarter view looking back over shoulder, photorealistic, soft natural lighting, highly detailed skin and fabric texture, masterpiece
+1. Prompt se define en este nodo / chat
+2. Se conecta al motor externo (deAPI prioritario)
+3. Se genera la imagen
+4. Se descarga
+5. Se versiona en assets/ de este repositorio
+6. Se proyecta de vuelta en el chat
 ```
 
-### Paso 2 — Conectar a la web externa
-Activar `full-web-interaction` + skill del conector correspondiente (actualmente `ezmaker-img2img-connector`).
-
-Abrir el sitio, subir referencias fuertes (character sheet + lifestyle Dark Street si es posible), pegar el prompt y generar.
-
-### Paso 3 — Generar
-Ejecutar la generación en el servicio externo. Esperar resultado.
-
-### Paso 4 — Descargar y versionar en GitHub
-- Descargar la imagen generada.
-- Guardarla localmente con nombre descriptivo (ej: `valentina_darkstreet_lookback_001.jpg`).
-- Hacer push a este repositorio en la carpeta `assets/`.
-- Actualizar un índice simple en `assets/README.md` si es necesario.
-
-### Paso 5 — Proyectar en el chat
-Una vez versionada en el repo, mostrar la imagen de vuelta en la conversación (usando el archivo descargado o el enlace raw de GitHub).
+Una imagen no se considera generada hasta completar los 6 pasos.
 
 ---
 
-## Skills y conectores involucrados
+## Skills propios involucrados
 
-| Skill / Conector              | Rol en el pipeline                          |
-|-------------------------------|---------------------------------------------|
-| valentina-valiente            | Fuente de verdad (Core Lock + Pose + Outfit)|
-| ezmaker-img2img-connector     | Fallback free Img2Img vía web               |
-| full-web-interaction          | Navegación y automatización del sitio       |
-| github-specialist             | Push de la imagen al repositorio            |
-| grok-imagine-*                | Soporte de prompts y moderación             |
-
----
-
-## Estado de implementación
-
-- Protocolo definido y versionado (este archivo)
-- EzMaker identificado como motor free principal
-- Carpeta `assets/` aún no creada (se crea en la primera generación exitosa)
-- Ciclo completo listo para ejecutarse
+- `deapi-valentina` → motor API principal
+- `ezmaker-img2img-connector` → fallback browser
+- `valentina-img-fast` → prompt compacto de soporte
+- `valentina-valiente` → fuente de verdad (Core Lock + Pose + Outfit)
+- `full-web-interaction` → automatización browser cuando sea necesario
+- `github-specialist` → push a este repo
 
 ---
 
-**Regla del nodo:**  
-No se considera generada una imagen hasta que esté versionada en este repositorio y proyectada de vuelta en el chat.
+## Estado
+
+- Protocolo funcional definido
+- Motor prioritario: deAPI (API real)
+- Fallback: EzMaker (browser)
+- Carpeta `assets/` se crea en la primera generación exitosa
+- Nodo listo para ejecutar ciclos reales

@@ -2,34 +2,34 @@
 
 **Nodo independiente** del personaje Valentina Valiente.
 
-Esta es una **variante nodal propia**.  
-No reemplaza ni modifica `skills-soberanos`.
+Variante nodal propia. No reemplaza `skills-soberanos`.
 
-## Principio operativo de imágenes
+## Pipeline de generación (funcional)
 
 ```
 Prompt nace aquí
     ↓
-Se conecta a la web externa
+Motor externo prioritario: deAPI (skill deapi-valentina)
     ↓
-Se genera la imagen en el servicio externo
+Fallback: EzMaker (browser)
     ↓
-Se descarga y se versiona en este repositorio (assets/)
+Descarga + versionado en assets/ de este repo
     ↓
-Se proyecta de vuelta en el chat
+Proyección en el chat
 ```
 
-Ver el protocolo completo en **[IMAGE_GENERATION.md](IMAGE_GENERATION.md)**.
+Ver protocolo completo en **[IMAGE_GENERATION.md](IMAGE_GENERATION.md)**.
 
-## Contenido del nodo
+## Contenido
 
-- Core Lock anatómico e identitario
+- Core Lock
 - Outfit Library (11 looks)
 - Pose System
 - Prompt Base
-- Pipeline de generación con recursos externos web
+- Pipeline pragmático con skills propios (deAPI + EzMaker)
 
 ---
 
 **Creado:** 2026-12-09  
-**Última actualización:** 2026-12-09
+**Última actualización:** 2026-12-09  
+**Estado:** Funcional y listo para ciclos reales
