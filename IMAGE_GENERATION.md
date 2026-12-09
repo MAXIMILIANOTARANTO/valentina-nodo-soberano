@@ -1,64 +1,90 @@
-# Generación de Imágenes — Recursos Externos y Skills
+# Pipeline de Generación de Imágenes — Nodo Valentina
 
-**Última actualización:** 2026-12-09
-
-Este nodo utiliza una estrategia híbrida para generar imágenes de Valentina de forma consistente y soberana.
-
-## 1. Prioridad de motores
-
-| Prioridad | Motor | Tipo | Cuándo usarlo |
-|-----------|-------|------|---------------|
-| 1 | Grok Imagine | Nativo | Cuando haya créditos disponibles |
-| 2 | EzMaker.ai (Img2Img) | Externo free | Cuando Grok Imagine esté limitado o se necesite image-to-image gratuito |
-| 3 | Otros conectores (deAPI, etc.) | API externa | Cuando se configuren créditos o se necesite mayor control |
-
-## 2. Skill principal de fallback externo
-
-**ezmaker-img2img-connector**  
-Ubicación original: `skills-soberanos/skills/ezmaker-img2img-connector/`
-
-- Trigger: `ezmaker`, `image to image`, `fallback imagen`, `usa ezmaker`, `img2img externo`
-- Función: Image-to-Image gratuito vía browser (full-web-interaction)
-- URL: https://ezmaker.ai/image-to-image/
-- Requiere referencias fuertes (preferir design sheets o fotos de alta fidelidad de Valentina)
-- Prompt optimizado ya incluye Core Lock + Outfit Library
-
-### Flujo recomendado con EzMaker
-1. Activar skill `ezmaker-img2img-connector`
-2. Subir 1-2 referencias fuertes (character sheet + lifestyle)
-3. Usar el Prompt Base de este nodo + Pose System
-4. Generar en ratio 2:3 o 9:16
-5. Descargar de inmediato (no hay historial persistente)
-
-## 3. Skills de soporte en el ecosistema
-
-- **valentina-valiente** → Character bible + Pose System + Outfit Library (fuente de verdad)
-- **grok-imagine-moderation-expert** → Entender y evitar bloqueos de moderación
-- **grok-imagine-uncensored-prompt-master** → Prompts de alta fidelidad anatómica
-- **full-web-interaction** → Navegación y automatización de sitios externos (EzMaker, etc.)
-- **valentina-canva-webapp** → Diseño y despliegue visual en Canva + webapp
-
-## 4. Estrategia operativa de este nodo
-
-1. **Intentar primero Grok Imagine** con el Prompt Base + Pose System.
-2. Si hay límite de créditos → activar inmediatamente `ezmaker-img2img-connector`.
-3. Mantener siempre las mismas 2-3 referencias base (character sheet + Dark Street lifestyle) para consistencia facial.
-4. Versionar las mejores generaciones en la carpeta `assets/` de este repositorio.
-5. Registrar prompts exitosos y resultados en este nodo (no depender del repo principal).
-
-## 5. Prompt listo para copiar (EzMaker / Grok)
-
-```
-Valentina, Argentine woman 23, 172cm, long dark wavy hair in high ponytail with black scrunchie, intense blue eyes, dense freckles across nose and cheeks, winged eyeliner, full lips, [OUTFIT], pronounced hourglass body, strong S-curve line of action, contrapposto, weight on one leg, pronounced hip thrust, arched lower back, three-quarter view, photorealistic, soft studio lighting, highly detailed skin and fabric texture, masterpiece
-```
-
-## 6. Estado actual de conectores
-
-- EzMaker: operativo como fallback free (browser automation)
-- deAPI / otros: mencionados en historial pero no formalizados aún en este nodo
-- Canva: disponible vía skill `valentina-canva-webapp` y conectores Canva
+**Última actualización:** 2026-12-09  
+**Principio:** El prompt nace aquí. La generación ocurre en la web externa. El resultado se versiona en este repositorio y se proyecta de vuelta en el chat.
 
 ---
 
-**Principio del nodo:**  
-La generación de imágenes debe ser resiliente. Si un motor falla, el nodo tiene ruta alternativa externa sin depender de un solo proveedor.
+## Flujo operativo exacto (cerrar el ciclo)
+
+```
+1. Prompt se define aquí (en este nodo / chat)
+2. Se conecta a la web externa mediante full-web-interaction / browser
+3. Se genera la imagen en el servicio externo
+4. Se descarga la imagen
+5. Se sube (push) a este repositorio en /assets/
+6. Se proyecta de nuevo en el chat
+```
+
+Este ciclo es el único flujo válido de este nodo.
+
+---
+
+## Motores externos disponibles
+
+### 1. EzMaker.ai (Img2Img) — Fallback principal free
+- URL: https://ezmaker.ai/image-to-image/
+- Skill: `ezmaker-img2img-connector`
+- Método: browser automation (full-web-interaction)
+- Ventaja: gratuito, no requiere login permanente, image-to-image
+- Limitación: sin historial, hay que descargar de inmediato
+
+### 2. Otros posibles (a formalizar)
+- deAPI u otras APIs con créditos
+- Canva Magic Studio (vía skill valentina-canva-webapp)
+- Cualquier otro servicio web accesible por browser
+
+---
+
+## Protocolo detallado de ejecución
+
+### Paso 1 — Definir el prompt (aquí)
+Usar siempre el Prompt Base del nodo + Pose System + Outfit exacto.
+
+Ejemplo actual prioritario:
+```
+Valentina, Argentine woman 23, 172cm, long dark wavy hair in high ponytail with black scrunchie, intense blue eyes, dense freckles across nose and cheeks, winged eyeliner, full lips, black ribbed lace-up crop top, black ruched shorts, chunky black combat boots, pronounced hourglass body, strong S-curve line of action, contrapposto, weight on one leg, pronounced hip thrust, arched lower back, three-quarter view looking back over shoulder, photorealistic, soft natural lighting, highly detailed skin and fabric texture, masterpiece
+```
+
+### Paso 2 — Conectar a la web externa
+Activar `full-web-interaction` + skill del conector correspondiente (actualmente `ezmaker-img2img-connector`).
+
+Abrir el sitio, subir referencias fuertes (character sheet + lifestyle Dark Street si es posible), pegar el prompt y generar.
+
+### Paso 3 — Generar
+Ejecutar la generación en el servicio externo. Esperar resultado.
+
+### Paso 4 — Descargar y versionar en GitHub
+- Descargar la imagen generada.
+- Guardarla localmente con nombre descriptivo (ej: `valentina_darkstreet_lookback_001.jpg`).
+- Hacer push a este repositorio en la carpeta `assets/`.
+- Actualizar un índice simple en `assets/README.md` si es necesario.
+
+### Paso 5 — Proyectar en el chat
+Una vez versionada en el repo, mostrar la imagen de vuelta en la conversación (usando el archivo descargado o el enlace raw de GitHub).
+
+---
+
+## Skills y conectores involucrados
+
+| Skill / Conector              | Rol en el pipeline                          |
+|-------------------------------|---------------------------------------------|
+| valentina-valiente            | Fuente de verdad (Core Lock + Pose + Outfit)|
+| ezmaker-img2img-connector     | Fallback free Img2Img vía web               |
+| full-web-interaction          | Navegación y automatización del sitio       |
+| github-specialist             | Push de la imagen al repositorio            |
+| grok-imagine-*                | Soporte de prompts y moderación             |
+
+---
+
+## Estado de implementación
+
+- Protocolo definido y versionado (este archivo)
+- EzMaker identificado como motor free principal
+- Carpeta `assets/` aún no creada (se crea en la primera generación exitosa)
+- Ciclo completo listo para ejecutarse
+
+---
+
+**Regla del nodo:**  
+No se considera generada una imagen hasta que esté versionada en este repositorio y proyectada de vuelta en el chat.

@@ -8,27 +8,32 @@
 
 - Core Lock: estable
 - Outfit Library: 11 looks
-- Pose System: definido y priorizado (Look Back Standing prioritario)
+- Pose System: definido y priorizado
 - Prompt Base: listo
-- Referencias Dark Street: confirmadas
-- **Capa de generación de imágenes**: actualizada (Grok Imagine + EzMaker fallback + skills externos)
+- **Pipeline de generación**: definido con precisión operativa
+  - Prompt nace aquí
+  - Generación en web externa (EzMaker prioritario)
+  - Descarga + versionado en este repo (`assets/`)
+  - Proyección de vuelta en el chat
 
 ## Archivos del nodo
 
-- `README.md` — Declaración de independencia
+- `README.md`
 - `CORE_LOCK.md`
 - `OUTFIT_LIBRARY.md`
 - `POSE_SYSTEM.md`
 - `PROMPT_BASE.md`
-- `IMAGE_GENERATION.md` ← **nuevo** (recursos externos + estrategia híbrida)
-- `Valentina_Naty_Proyecto.md` — Copia completa del proyecto original
+- `IMAGE_GENERATION.md` ← Protocolo completo del ciclo
+- `Valentina_Naty_Proyecto.md`
 - `STATUS.md`
 
-## Próximos pasos recomendados
+## Próximo paso inmediato
 
-1. Generar set canónico de imágenes (Look Back Standing + Dark Street prioritario) usando la estrategia híbrida
-2. Crear carpeta `assets/` y versionar las mejores generaciones
-3. Formalizar más conectores externos si se confirman (deAPI, etc.)
-4. Evolucionar solo desde este repositorio
+Ejecutar el primer ciclo completo:
+1. Definir prompt (Look Back Standing + Dark Street)
+2. Conectar a EzMaker vía web
+3. Generar
+4. Subir a `assets/`
+5. Mostrar en chat
 
-Este nodo es independiente. No depende de skills-soberanos para avanzar.
+Este nodo es independiente.

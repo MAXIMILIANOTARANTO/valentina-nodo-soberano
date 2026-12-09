@@ -3,29 +3,33 @@
 **Nodo independiente** del personaje Valentina Valiente.
 
 Esta es una **variante nodal propia**.  
-No reemplaza ni modifica `skills-soberanos` ni el documento original en ese repositorio.
+No reemplaza ni modifica `skills-soberanos`.
 
-## Qué contiene
+## Principio operativo de imágenes
 
-- Core Lock anatómico e identitario (inmutable)
-- Outfit Library completa (11 looks)
-- Pose System (Look Back Standing prioritario)
-- Prompt Base listo para generación
-- **Capa de generación de imágenes con recursos externos** (EzMaker + skills conectores)
-- Notas de avance y referencias Dark Street
+```
+Prompt nace aquí
+    ↓
+Se conecta a la web externa
+    ↓
+Se genera la imagen en el servicio externo
+    ↓
+Se descarga y se versiona en este repositorio (assets/)
+    ↓
+Se proyecta de vuelta en el chat
+```
 
-## Principio
+Ver el protocolo completo en **[IMAGE_GENERATION.md](IMAGE_GENERATION.md)**.
 
-Este repositorio existe para evolucionar Valentina de forma soberana y limpia, sin arrastrar la complejidad del ecosistema completo.
+## Contenido del nodo
 
-Cualquier avance futuro de este personaje se hace aquí primero.
-
-## Generación de imágenes
-
-Ver archivo **[IMAGE_GENERATION.md](IMAGE_GENERATION.md)** para la estrategia completa de motores (Grok Imagine + EzMaker fallback + skills externos).
+- Core Lock anatómico e identitario
+- Outfit Library (11 looks)
+- Pose System
+- Prompt Base
+- Pipeline de generación con recursos externos web
 
 ---
 
 **Creado:** 2026-12-09  
-**Última actualización:** 2026-12-09  
-**Origen:** Copia evolutiva del proyecto Valentina & Naty
+**Última actualización:** 2026-12-09
