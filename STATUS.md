@@ -2,13 +2,20 @@
 
 **Última actualización:** 2026-12-09
 
-## Estado
+## Estado concreto
 
-- Core Lock + Outfit + Pose: estables
-- Motor principal: EzMaker.ai
-- **assets/** creado para referencias
-- Las 3 imágenes Dark Street están preparadas en el entorno y listas para versionarse
+- Core Lock + Outfit Library + Pose System: estables
+- Motor principal: EzMaker.ai (con protocolo de captcha humano)
+- **Archivo visual canónico:** https://github.com/MAXIMILIANOTARANTO/valentina-assets
+- **HTML único estructural:** https://github.com/MAXIMILIANOTARANTO/valentina-assets/blob/main/valentina-archivo-visual.html
 
-## Siguiente
+## Enlace directo del archivo
 
-Subir las 3 referencias a `assets/references/` y usarlas en Image-to-Image.
+https://raw.githubusercontent.com/MAXIMILIANOTARANTO/valentina-assets/main/valentina-archivo-visual.html
+
+## Próximo paso funcional
+
+1. Abrir el HTML
+2. Usar el Prompt Base + referencias
+3. Generar en EzMaker
+4. Versionar resultado en assets/
