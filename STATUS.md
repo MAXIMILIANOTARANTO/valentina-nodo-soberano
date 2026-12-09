@@ -5,17 +5,19 @@
 ## Estado concreto
 
 - Core Lock + Outfit Library + Pose System: estables
-- Motor principal: EzMaker.ai (con protocolo de captcha humano)
-- **Archivo visual canónico:** https://github.com/MAXIMILIANOTARANTO/valentina-assets
-- **HTML único estructural:** https://github.com/MAXIMILIANOTARANTO/valentina-assets/blob/main/valentina-archivo-visual.html
+- Motor principal: EzMaker.ai
+- **Skill de navegación oficial:** `ezmaker-web-navigator` (pusheado a skills-soberanos)
+- Archivo visual canónico: https://github.com/MAXIMILIANOTARANTO/valentina-assets
+- HTML estructural: https://github.com/MAXIMILIANOTARANTO/valentina-assets/blob/main/valentina-archivo-visual.html
 
-## Enlace directo del archivo
+## Skill nuevo
 
-https://raw.githubusercontent.com/MAXIMILIANOTARANTO/valentina-assets/main/valentina-archivo-visual.html
+`ezmaker-web-navigator`
+- Extiende full-web-interaction
+- Protocolo de captcha humano obligatorio
+- Flujo Text-to-Image e Image-to-Image definidos
+- Ciclo cerrado hacia assets/
 
 ## Próximo paso funcional
 
-1. Abrir el HTML
-2. Usar el Prompt Base + referencias
-3. Generar en EzMaker
-4. Versionar resultado en assets/
+Usar el skill / protocolo para completar una generación real (pasar captcha → descargar → versionar).
