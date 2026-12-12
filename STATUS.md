@@ -2,37 +2,34 @@
 
 **Última actualización:** 2026-12-12
 
-## Estado real (honesto)
+## Arquitectura activa
 
-### Lo que está sólido
-- Core Lock, Outfit Library (11 looks), Pose System → definidos y versionados
-- Prompt Base prioritario (Dark Street + Look Back Standing) → listo
-- Repositorio de assets: https://github.com/MAXIMILIANOTARANTO/valentina-assets
-- HTML estructural canónico: https://github.com/MAXIMILIANOTARANTO/valentina-assets/blob/main/valentina-archivo-visual.html
-- Skill `ezmaker-web-navigator` → creado y en skills-soberanos
-- Protocolo de captcha humano → documentado y respetado
-
-### Lo que no se logró todavía
-- **Ninguna imagen generada y versionada** desde este nodo
-- EzMaker llega consistentemente hasta Generate y se bloquea en Cloudflare Turnstile
-- No hay ciclo cerrado completo (Prompt → Imagen → assets/ → Chat)
-
-### Diagnóstico
-La arquitectura documental y de skills está lista.  
-El cuello de botella es 100% de ejecución externa (protección anti-bot de EzMaker).
-
-### Conexión del ecosistema
 ```
-valentina-nodo-soberano     → protocolo operativo + STATUS
-valentina-assets            → archivo visual + HTML canónico
-skills-soberanos            → ezmaker-web-navigator + valentina-valiente
-full-web-interaction        → motor de navegación
+EzMaker  → Generador
+GitHub   → Motor + Server
+Canva    → Display
 ```
 
-### Próximo paso realista
-1. Generación manual por el usuario (pegar prompt en EzMaker desde su navegador)
-2. O conseguir API key de deAPI / otro motor con API real
-3. Versionar la primera imagen real en `valentina-assets`
+Ver `ARCHITECTURE.md` para el flujo completo.
 
-**Principio actualizado:**  
-No más intentos automatizados hasta tener una vía limpia (key o intervención humana confirmada).
+## Estado por capa
+
+| Capa | Estado |
+|------|--------|
+| Generador (EzMaker) | Llega a Generate. Captcha humano requerido |
+| Motor (GitHub) | Listo (`valentina-assets` + nodo) |
+| Display (Canva) | Conector activo. Esperando primeras imágenes |
+
+## Próximo paso concreto
+
+1. Generar 1 imagen real (manual o semi-automatizada con captcha)
+2. Versionarla en `valentina-assets`
+3. Subir la URL pública a Canva
+4. Crear el primer display/lookbook en Canva
+
+## Skills activos
+
+- `ezmaker-web-navigator` → generación
+- `valentina-valiente` → identidad
+- `valentina-canva-webapp` / `canva-ia-master-webapp` → display
+- `github-specialist` → motor
