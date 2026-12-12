@@ -1,23 +1,38 @@
 # STATUS — Valentina Nodo Soberano
 
-**Última actualización:** 2026-12-09
+**Última actualización:** 2026-12-12
 
-## Estado concreto
+## Estado real (honesto)
 
-- Core Lock + Outfit Library + Pose System: estables
-- Motor principal: EzMaker.ai
-- **Skill de navegación oficial:** `ezmaker-web-navigator` (pusheado a skills-soberanos)
-- Archivo visual canónico: https://github.com/MAXIMILIANOTARANTO/valentina-assets
-- HTML estructural: https://github.com/MAXIMILIANOTARANTO/valentina-assets/blob/main/valentina-archivo-visual.html
+### Lo que está sólido
+- Core Lock, Outfit Library (11 looks), Pose System → definidos y versionados
+- Prompt Base prioritario (Dark Street + Look Back Standing) → listo
+- Repositorio de assets: https://github.com/MAXIMILIANOTARANTO/valentina-assets
+- HTML estructural canónico: https://github.com/MAXIMILIANOTARANTO/valentina-assets/blob/main/valentina-archivo-visual.html
+- Skill `ezmaker-web-navigator` → creado y en skills-soberanos
+- Protocolo de captcha humano → documentado y respetado
 
-## Skill nuevo
+### Lo que no se logró todavía
+- **Ninguna imagen generada y versionada** desde este nodo
+- EzMaker llega consistentemente hasta Generate y se bloquea en Cloudflare Turnstile
+- No hay ciclo cerrado completo (Prompt → Imagen → assets/ → Chat)
 
-`ezmaker-web-navigator`
-- Extiende full-web-interaction
-- Protocolo de captcha humano obligatorio
-- Flujo Text-to-Image e Image-to-Image definidos
-- Ciclo cerrado hacia assets/
+### Diagnóstico
+La arquitectura documental y de skills está lista.  
+El cuello de botella es 100% de ejecución externa (protección anti-bot de EzMaker).
 
-## Próximo paso funcional
+### Conexión del ecosistema
+```
+valentina-nodo-soberano     → protocolo operativo + STATUS
+valentina-assets            → archivo visual + HTML canónico
+skills-soberanos            → ezmaker-web-navigator + valentina-valiente
+full-web-interaction        → motor de navegación
+```
 
-Usar el skill / protocolo para completar una generación real (pasar captcha → descargar → versionar).
+### Próximo paso realista
+1. Generación manual por el usuario (pegar prompt en EzMaker desde su navegador)
+2. O conseguir API key de deAPI / otro motor con API real
+3. Versionar la primera imagen real en `valentina-assets`
+
+**Principio actualizado:**  
+No más intentos automatizados hasta tener una vía limpia (key o intervención humana confirmada).
